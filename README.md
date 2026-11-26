@@ -62,7 +62,7 @@ ambiente de produção.
 | `GUILSYNC_RATE_LIMIT_TOKENS` | `3/hour` | Limite de `POST /tokens` e de `DELETE /tokens` por IP. |
 | `GUILSYNC_RATE_LIMIT_DATA` | `20/minute` | Limite de `POST /data` e `GET /data` por IP. |
 | `GUILSYNC_RATE_LIMIT_LAST_COMMIT` | `60/minute` | Limite de `GET /last_commit` por IP. |
-| `GUILSYNC_RATE_LIMIT_SYSTEM` | `60/minute` | Limite de `GET /health` e `GET /help` por IP. |
+| `GUILSYNC_RATE_LIMIT_SYSTEM` | `60/minute` | Limite de `GET /health`, `GET /help` e `GET /about` por IP. |
 | `GUILSYNC_TRUST_FORWARDED_FOR` | `false` | Usa o primeiro IP de `X-Forwarded-For`. Só ative atrás de um proxy que **sobrescreva** esse header. |
 
 ## Banco de dados
@@ -109,7 +109,11 @@ Authorization: Bearer <token>
 | `GET` | `/data` | Sim | `200 {"data": "<pacote>" , "updated_at": "..."}` ou `{"data": null, "updated_at": null}` |
 | `GET` | `/last_commit` | Sim | `200 {"last_commit": "<ISO 8601 UTC>"}` ou `{"last_commit": null}` |
 | `GET` | `/health` | Não | `200 {"status": "ok"}` |
+| `GET` | `/about` | Não | `200 {"name": "Oficial GuiL Sync API", "auto_refresh": 5}` |
 | `GET` | `/help` | Não | `200 {"detail": "<regras>"}` |
+
+Em `/about`, `name` identifica o servidor e `auto_refresh` informa o intervalo
+recomendado entre consultas a `/last_commit`, em segundos (padrão: `5`).
 
 - Token ausente, malformado ou inexistente: `401 {"detail": "Token ausente ou inválido."}`
   (a mesma resposta para os três casos).

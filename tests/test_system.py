@@ -9,8 +9,14 @@ def test_health_and_help_are_public(client):
     help_response = client.get("/help")
     assert help_response.status_code == 200
     detail = help_response.json()["detail"]
-    assert "Authorization: Bearer" in detail
-    assert "opaco" in detail
+    assert "Oficial GuiL Sync API" in detail
+    assert "https://github.com/svidaniya/GuilSyncServer" in detail
+
+
+def test_about_is_public_and_recommends_polling_interval_in_seconds(client):
+    response = client.get("/about")
+    assert response.status_code == 200
+    assert response.json() == {"name": "Oficial GuiL Sync API", "auto_refresh": 5}
 
 
 def test_fastapi_docs_and_openapi_are_disabled(client):

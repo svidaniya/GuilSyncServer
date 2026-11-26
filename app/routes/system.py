@@ -1,4 +1,4 @@
-"""Rotas públicas de estado e ajuda."""
+"""Rotas públicas de estado, informações e ajuda."""
 
 from fastapi import APIRouter, Request
 
@@ -7,14 +7,17 @@ from app.limiter import limiter
 
 router = APIRouter(tags=["system"])
 
-HELP_TEXT = """GuiL Sync API: guarda o último pacote criptografado de cada token.
-Envie o token somente no header Authorization: Bearer <token>.
-POST /tokens cria um token e o devolve uma única vez.
-POST /data salva/substitui o último pacote; GET /data devolve o pacote atual.
-GET /last_commit devolve o timestamp do último envio.
-DELETE /tokens apaga o token e o pacote ligado a ele.
-O conteúdo de data é opaco: a API não descriptografa nem interpreta.
-Os limites são aplicados por IP e podem devolver 429 com Retry-After."""
+SERVER_NAME = "Oficial GuiL Sync API"
+AUTO_REFRESH_SECONDS = 5
+
+HELP_TEXT = """
+Oficial GuiL Sync API: Sinta-se à vontade para usar esta API gratuita para sincronizar seus dados no GuiL entre dispositivos.
+
+Aviso: Este servidor roda em plataformas de hospedagem gratuitas, o que significa que pode haver instabilidades, lentidão ou falhas ocasionais na sincronização entre os aplicativos.
+
+Quer mais estabilidade ou controle total dos seus dados? Você pode hospedar seu próprio servidor de sincronização usando o código oficial e até disponibilizá-lo como alternativa para a comunidade:
+https://github.com/svidaniya/GuilSyncServer
+"""
 
 
 @router.get("/health")
@@ -27,3 +30,9 @@ async def health(request: Request) -> dict[str, str]:
 @limiter.limit(settings.rate_limit_system)
 async def help_text(request: Request) -> dict[str, str]:
     return {"detail": HELP_TEXT}
+
+
+@router.get("/about")
+@limiter.limit(settings.rate_limit_system)
+async def about(request: Request) -> dict[str, str | int]:
+    return {"name": SERVER_NAME, "auto_refresh": AUTO_REFRESH_SECONDS}
