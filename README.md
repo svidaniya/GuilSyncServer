@@ -317,4 +317,4 @@ Se você vai disponibilizar o seu servidor para outras pessoas:
 
 Contas e login, painel administrativo, histórico, merge, push/WebSocket, Redis, Celery,
 ORM, Docker e CI/CD. A API só responde ao que lhe pedem e guarda somente o último pacote
-de cada token.
+de cada token. A não ser que você queira dar uma de Jensen Huang, ai você pode ficar a vontade.
