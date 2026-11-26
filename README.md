@@ -7,11 +7,11 @@ feito para ser usado, adaptado e republicado pela comunidade.
 > **Oficial GuiL Sync API:** sinta-se à vontade para usar esta API gratuita para
 > sincronizar seus dados no GuiL entre dispositivos.
 >
-> **Aviso:** este servidor roda em plataformas de hospedagem gratuitas, o que significa
+> O servidor oficial do Guil Sync roda em plataformas de hospedagem gratuitas, o que significa
 > que pode haver instabilidades, lentidão ou falhas ocasionais na sincronização entre os
 > aplicativos.
 
-Quer mais estabilidade ou controle total dos seus dados? Você pode hospedar o seu próprio
+Se quiser mais estabilidade ou controle total dos seus dados, você pode hospedar o seu próprio
 servidor de sincronização usando este código e, se quiser, disponibilizá-lo como
 alternativa para a comunidade.
 
